@@ -92,4 +92,4 @@ messages:
   park-none: "The engine has no park pieces yet - has it finished loading? Try /rp reload."
   # Told to ops as they join. {latest} is the new version, {running} this one's.
   update: "Skateboards &f{latest}&7 is out (you have {running}). "
-  update-link: "&b&nGet it on SpigotMC"
+  update-link: "&b&nUpdate"

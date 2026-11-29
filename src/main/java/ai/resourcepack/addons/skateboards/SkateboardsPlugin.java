@@ -135,6 +135,18 @@ public final class SkateboardsPlugin extends JavaPlugin {
                 net.md_5.bungee.api.chat.HoverEvent.Action.SHOW_TEXT,
                 new net.md_5.bungee.api.chat.hover.content.Text(update.url())));
         line.addExtra(link);
+        // Our Discord beside the download: where release notes and help are.
+        net.md_5.bungee.api.chat.TextComponent dot = new net.md_5.bungee.api.chat.TextComponent(" · ");
+        dot.setColor(net.md_5.bungee.api.ChatColor.DARK_GRAY);
+        net.md_5.bungee.api.chat.TextComponent discord = new net.md_5.bungee.api.chat.TextComponent("Discord");
+        discord.setColor(net.md_5.bungee.api.ChatColor.of("#8c9eff"));
+        discord.setUnderlined(true);
+        discord.setClickEvent(new net.md_5.bungee.api.chat.ClickEvent(net.md_5.bungee.api.chat.ClickEvent.Action.OPEN_URL,
+                ai.resourcepack.common.banner.StartupBanner.DISCORD));
+        discord.setHoverEvent(new net.md_5.bungee.api.chat.HoverEvent(net.md_5.bungee.api.chat.HoverEvent.Action.SHOW_TEXT,
+                new net.md_5.bungee.api.chat.hover.content.Text(ai.resourcepack.common.banner.StartupBanner.DISCORD)));
+        line.addExtra(dot);
+        line.addExtra(discord);
         player.spigot().sendMessage(line);
     }
 
