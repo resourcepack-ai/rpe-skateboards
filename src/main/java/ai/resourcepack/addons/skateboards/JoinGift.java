@@ -55,6 +55,6 @@ final class JoinGift implements Listener {
         for (ItemStack overflow : event.getPlayer().getInventory().addItem(board.get()).values()) {
             event.getPlayer().getWorld().dropItemNaturally(event.getPlayer().getLocation(), overflow);
         }
-        event.getPlayer().sendMessage(plugin.messages().get("given"));
+        Messages.tell(event.getPlayer(), plugin.messages().get("given"));
     }
 }

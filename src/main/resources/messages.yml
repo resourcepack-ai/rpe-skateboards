@@ -1,0 +1,80 @@
+# Everything Skateboards says, to translate or reword.
+#
+# Change the text in quotes, then run /skateboard reload.
+#
+#   {name}               A value the plugin fills in. Move it, repeat it or
+#                        leave it out, but keep its spelling.
+#   {count:item|items}   Picks a word by the number: "1 item", "2 items". Three
+#                        words are one, few and many, for Russian and the like.
+#   &a  &c  &f            Colors, everywhere but the console section.
+#
+# An empty message ("") is not sent to chat at all. Start a line over by
+# deleting it: whatever is missing here is said in English.
+#
+# When an update adds or rewords messages this file gains them, and every line
+# you changed stays as you wrote it. Comments you add are not carried over; the
+# old file is kept as messages.yml.old.
+
+# What every message to a player starts with. "" for nothing.
+prefix: "&b[Skateboards] &7"
+
+# ======================================================================
+# WHAT PLAYERS SEE
+# ======================================================================
+players:
+
+  # The command and the item
+  players-only: "Only a player can hold a skateboard."
+  given: "Here's a board. Right-click the ground to set it down, then right-click it to hop on. /skateboard controls for the keys."
+  controls: "W to push, S to push it backwards, hold sprint to tuck, hold shift to lie back, space to ollie, A/D in the air to spin it, and HOLD space against a wall to ride it. Tap shift to step off. /skateboard stance right if you ride right foot forward."
+  no-item: "Boards aren't loaded yet - try again in a moment."
+  usage: "/skateboard for a board, /skateboard controls for the keys, /skateboard stance left|right to change feet."
+  placed: "Board's down. Right-click it to step on."
+  place-failed: "Couldn't set a board down there."
+  here-denied: "Setting a board down with /skateboard here is for staff. Right-click the ground with the board instead."
+  spawn-cooldown: "Give it {seconds}s before putting another one down."
+  spawn-limit: "You already have &f{count}&7 boards out. Sneak and right-click one to pick it up first."
+  place-denied: "You can't put a board down here."
+  pickup-not-yours: "That isn't yours to pick up."
+  pickup-denied: "You can't pick that up here."
+
+  # Which foot leads: {stance} is stance-left or stance-right below
+  stance-current: "You ride &f{stance} foot forward&7. /skateboard stance left|right to change."
+  stance-set: "You ride &f{stance} foot forward&7 now."
+  stance-set-riding: "You ride &f{stance} foot forward&7 now - turning you round."
+  stance-left: "left"
+  stance-right: "right"
+
+  # While riding (trick-messages in config.yml)
+  landed: "Landed it."
+  fakie: "Fakie!"
+  bailed: "&cBailed! &7Land it straight (or straight backwards) next time."
+  reloaded: "Config reloaded."
+
+  # /skatepark. {piece} is a piece's name, as it is typed
+  park-list: "&f{count}&7 skatepark pieces: &f{pieces}&7. /skatepark <piece> for one, /skatepark all for the lot."
+  park-given: "Here's a &f{piece}&7. Right-click the ground to place it, punch it to take it back."
+  park-all: "There you go - all &f{count}&7 pieces. Build something."
+  park-unknown: "There's no park piece called &f{piece}&7. /skatepark to see them all."
+  park-none: "The engine has no park pieces yet - has it finished loading? Try /rp reload."
+
+  # Told to ops as they join. {latest} is the new version, {running} this one's
+  update: "Skateboards &f{latest}&7 is out (you have {running}). "
+  update-link: "&b&nUpdate"
+
+# ======================================================================
+# THE CONSOLE
+# Plain text: colors are not read here.
+# ======================================================================
+console:
+
+  tagline: "Skateboards with real tricks."
+  engine-missing: "RP Engine is not here, and a skateboard is nothing without it. Disabling."
+  content-installed: "Installed into RP Engine, which reloaded once"
+  content-not-installed: "Could not install the skateboard content: {error}"
+  commands: "/skateboard for a board, /skatepark for somewhere to ride"
+
+  # This file
+  messages:
+    not-read: "Could not read or write messages.yml, so the wording stays as it was: {error}"
+    not-yaml: "messages.yml is not valid YAML, so the wording stays as it was. {error}"

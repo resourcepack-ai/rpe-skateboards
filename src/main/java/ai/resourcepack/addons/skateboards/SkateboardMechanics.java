@@ -444,9 +444,9 @@ final class SkateboardMechanics implements Listener {
         double travelYaw = Math.toDegrees(Math.atan2(-dx, dz));
         double off = Math.abs(wrap180(travelYaw - board.heading()));
         if (off < BAIL_FROM) {
-            rider.sendMessage(messages.get().get("landed"));
+            Messages.tell(rider, messages.get().get("landed"));
         } else if (off > BAIL_TO) {
-            rider.sendMessage(messages.get().get("fakie"));
+            Messages.tell(rider, messages.get().get("fakie"));
         }
     }
 
@@ -470,7 +470,7 @@ final class SkateboardMechanics implements Listener {
             return;
         }
         if (talking.getAsBoolean()) {
-            event.getPlayer().sendMessage(messages.get().get("bailed"));
+            Messages.tell(event.getPlayer(), messages.get().get("bailed"));
         }
         event.getPlayer().getWorld().playSound(
                 event.getPlayer().getLocation(), Sound.ENTITY_PLAYER_HURT, 0.6f, 1.0f);
@@ -507,7 +507,7 @@ final class SkateboardMechanics implements Listener {
         event.setCancelled(true);
         String refused = guard.refusePickUp(event.getPlayer(), found.get(), event.getRightClicked());
         if (refused != null) {
-            event.getPlayer().sendMessage(refused);
+            Messages.tell(event.getPlayer(), refused);
             return;
         }
         Optional<ItemStack> item = engine.items().create(SkateboardsPlugin.DECK);

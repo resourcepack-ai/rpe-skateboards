@@ -60,13 +60,13 @@ final class Skatepark {
     boolean command(CommandSender sender, String[] args) {
         Messages say = messages.get();
         if (!(sender instanceof Player)) {
-            sender.sendMessage(say.get("players-only"));
+            Messages.tell(sender, say.get("players-only"));
             return true;
         }
         Player player = (Player) sender;
         List<ContentId> pieces = pieces();
         if (pieces.isEmpty()) {
-            player.sendMessage(say.get("park-none"));
+            Messages.tell(player, say.get("park-none"));
             return true;
         }
         if (args.length == 0) {
@@ -77,7 +77,7 @@ final class Skatepark {
                 }
                 list.append(shortName(id));
             }
-            player.sendMessage(say.get("park-list",
+            Messages.tell(player, say.get("park-list",
                     "count", String.valueOf(pieces.size()), "pieces", list.toString()));
             return true;
         }
@@ -89,18 +89,18 @@ final class Skatepark {
                     given++;
                 }
             }
-            player.sendMessage(say.get("park-all", "count", String.valueOf(given)));
+            Messages.tell(player, say.get("park-all", "count", String.valueOf(given)));
             return true;
         }
         for (ContentId id : pieces) {
             if (shortName(id).equals(wanted) || id.path().equals(wanted)) {
-                player.sendMessage(give(player, id)
+                Messages.tell(player, give(player, id)
                         ? say.get("park-given", "piece", shortName(id))
                         : say.get("no-item"));
                 return true;
             }
         }
-        player.sendMessage(say.get("park-unknown", "piece", args[0]));
+        Messages.tell(player, say.get("park-unknown", "piece", args[0]));
         return true;
     }
 

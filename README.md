@@ -52,7 +52,7 @@ Straight is fine, and so is straight backwards.
 | `/skateboard controls` | The keys, in chat | `skateboards.use` | Everyone |
 | `/skateboard stance <left\|right>` | The foot you lead with, remembered per player | `skateboards.use` | Everyone |
 | `/skateboard here` | Put a board down in front of you, without an item | `skateboards.here` | Ops |
-| `/skateboard reload` | Re-read `config.yml` | `skateboards.reload` | Ops |
+| `/skateboard reload` | Re-read `config.yml` and `messages.yml` | `skateboards.reload` | Ops |
 | `/skatepark [piece \| all]` | List the park pieces, or get them | `skateboards.park` | Ops |
 
 Getting on a board that is already down is `skateboards.ride` (everyone).
@@ -60,8 +60,10 @@ Getting on a board that is already down is `skateboards.ride` (everyone).
 command, and `skateboards.pickup.others` picks up a board somebody else put
 down.
 
-`plugins/RPESkateboards/config.yml` holds every message and the switches:
-bailing, trick messages in chat, and handing players a board when they join.
+`plugins/RPESkateboards/config.yml` holds the switches: bailing, trick
+messages in chat, and handing players a board when they join.
+`messages.yml` beside it holds everything the plugin says, to translate or
+reword. An update adds its new lines and leaves the ones you changed.
 
 The full guide is at
 [resourcepack.ai/docs/rp-engine/skateboards](https://resourcepack.ai/docs/rp-engine/skateboards).

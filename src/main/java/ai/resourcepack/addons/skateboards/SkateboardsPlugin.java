@@ -69,6 +69,7 @@ public final class SkateboardsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        messages = new Messages(this);
         if (updates != null) updates.stop();
         updates = ai.resourcepack.common.update.UpdateCheck.spigot(this, SPIGOT_RESOURCE)
                 .name("Skateboards")
@@ -78,12 +79,12 @@ public final class SkateboardsPlugin extends JavaPlugin {
         ai.resourcepack.common.banner.StartupBanner banner = ai.resourcepack.common.banner.StartupBanner.begin(this)
                 .name("Skateboards")
                 .addonOf("RP Engine")
-                .tagline("Skateboards with real tricks.")
+                .tagline(Messages.console("tagline"))
                 .docs("https://resourcepack.ai/docs/rp-engine/skateboards")
                 .updates(updates);
         Plugin found = getServer().getPluginManager().getPlugin("RPEngine");
         if (!(found instanceof RPEnginePlugin)) {
-            getLogger().severe("RP Engine is not here, and a skateboard is nothing without it. Disabling.");
+            getLogger().severe(Messages.console("engine-missing"));
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -93,7 +94,7 @@ public final class SkateboardsPlugin extends JavaPlugin {
         try {
             changed = AddonContent.install(this, engine, NAMESPACE);
         } catch (Exception e) {
-            getLogger().severe("Could not install the skateboard content: " + e.getMessage());
+            getLogger().severe(Messages.console("content-not-installed", "error", e.getMessage()));
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -101,12 +102,11 @@ public final class SkateboardsPlugin extends JavaPlugin {
             // The engine built its packs before we enabled. One reload folds
             // ours in; on every later start the files are already there and
             // the engine read them itself.
-            banner.ok("Content", "Installed into RP Engine, which reloaded once");
+            banner.ok("Content", Messages.console("content-installed"));
             engine.reload();
         }
 
         saveDefaultConfig();
-        messages = new Messages(getConfig());
         stance = new Stance(this);
         getServer().getPluginManager().registerEvents(new JoinGift(this, engine), this);
         park = new Skatepark(engine, this::messages);
@@ -117,7 +117,7 @@ public final class SkateboardsPlugin extends JavaPlugin {
                 () -> getConfig().getBoolean("trick-messages", true), guard);
         getServer().getPluginManager().registerEvents(mechanics, this);
         getServer().getScheduler().runTaskTimer(this, mechanics::tick, 1L, 1L);
-        banner.ok("Commands", "/skateboard for a board, /skatepark for somewhere to ride");
+        banner.ok("Commands", Messages.console("commands"));
         updates.start();
         banner.print();
     }
@@ -128,7 +128,7 @@ public final class SkateboardsPlugin extends JavaPlugin {
                 net.md_5.bungee.api.chat.TextComponent.fromLegacyText(messages.get("update",
                         "latest", update.latest(), "running", update.running())));
         net.md_5.bungee.api.chat.TextComponent link = new net.md_5.bungee.api.chat.TextComponent(
-                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(messages.plain("update-link")));
+                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(messages.raw("update-link")));
         link.setClickEvent(new net.md_5.bungee.api.chat.ClickEvent(
                 net.md_5.bungee.api.chat.ClickEvent.Action.OPEN_URL, update.url()));
         link.setHoverEvent(new net.md_5.bungee.api.chat.HoverEvent(
@@ -184,17 +184,17 @@ public final class SkateboardsPlugin extends JavaPlugin {
         }
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")
                 && sender.hasPermission("skateboards.reload")) {
+            messages = new Messages(this);
             reloadConfig();
-            messages = new Messages(getConfig());
-            sender.sendMessage(messages.get("reloaded"));
+            Messages.tell(sender, messages.get("reloaded"));
             return true;
         }
         if (args.length > 0 && args[0].equalsIgnoreCase("controls")) {
-            sender.sendMessage(messages.get("controls"));
+            Messages.tell(sender, messages.get("controls"));
             return true;
         }
         if (!(sender instanceof Player)) {
-            sender.sendMessage(messages.get("players-only"));
+            Messages.tell(sender, messages.get("players-only"));
             return true;
         }
         Player player = (Player) sender;
@@ -206,22 +206,22 @@ public final class SkateboardsPlugin extends JavaPlugin {
             boolean right = word.equals("right") || word.equals("goofy");
             boolean left = word.equals("left") || word.equals("regular");
             if (!left && !right) {
-                player.sendMessage(messages.get("stance-current",
-                        "stance", stance.isGoofy(player) ? "right" : "left"));
+                Messages.tell(player, messages.get("stance-current",
+                        "stance", messages.raw(stance.isGoofy(player) ? "stance-right" : "stance-left")));
                 return true;
             }
             stance.set(player, right);
             mechanics.restance(player);
-            player.sendMessage(messages.get(
+            Messages.tell(player, messages.get(
                     engine.vehicles().isRiding(player.getUniqueId()) ? "stance-set-riding" : "stance-set",
-                    "stance", right ? "right" : "left"));
+                    "stance", messages.raw(right ? "stance-right" : "stance-left")));
             return true;
         }
         if (args.length > 0 && args[0].equalsIgnoreCase("here")) {
             // A board out of nothing, so staff only, and still asked of the
             // same protection the item is - see VehicleGuard.
             if (!player.hasPermission("skateboards.here")) {
-                player.sendMessage(messages.get("here-denied"));
+                Messages.tell(player, messages.get("here-denied"));
                 return true;
             }
             Location ahead = player.getLocation().clone();
@@ -234,30 +234,30 @@ public final class SkateboardsPlugin extends JavaPlugin {
             ahead.setY(Math.floor(ahead.getY()));
             String refused = guard.refuseSpawn(player, ahead);
             if (refused != null) {
-                player.sendMessage(refused);
+                Messages.tell(player, refused);
                 return true;
             }
             Optional<Vehicle> board = engine.vehicles().spawn(ahead, BOARD);
             board.ifPresent(placed -> guard.spawned(player, placed));
-            player.sendMessage(messages.get(board.isPresent() ? "placed" : "place-failed"));
+            Messages.tell(player, messages.get(board.isPresent() ? "placed" : "place-failed"));
             return true;
         }
         if (args.length > 0) {
             // Anything else - a typo, or reload without the permission - is
             // not a request for another one, so it gets the usage instead.
-            player.sendMessage(messages.get("usage"));
+            Messages.tell(player, messages.get("usage"));
             return true;
         }
         Optional<ItemStack> item = engine.items().create(DECK);
         if (item.isEmpty()) {
-            player.sendMessage(messages.get("no-item"));
+            Messages.tell(player, messages.get("no-item"));
             return true;
         }
         Map<Integer, ItemStack> left = player.getInventory().addItem(item.get());
         for (ItemStack overflow : left.values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), overflow);
         }
-        player.sendMessage(messages.get("given"));
+        Messages.tell(player, messages.get("given"));
         return true;
     }
 
