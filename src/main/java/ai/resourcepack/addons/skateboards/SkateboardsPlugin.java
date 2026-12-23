@@ -125,10 +125,10 @@ public final class SkateboardsPlugin extends JavaPlugin {
     /** The join nudge: the sentence, then the link as one clickable piece. */
     private void tellUpdate(Player player, ai.resourcepack.common.update.UpdateCheck.Update update) {
         net.md_5.bungee.api.chat.TextComponent line = new net.md_5.bungee.api.chat.TextComponent(
-                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(messages.get("update",
-                        "latest", update.latest(), "running", update.running())));
+                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(ai.resourcepack.common.text.MiniText.legacy(messages.get("update",
+                        "latest", update.latest(), "running", update.running()))));
         net.md_5.bungee.api.chat.TextComponent link = new net.md_5.bungee.api.chat.TextComponent(
-                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(messages.raw("update-link")));
+                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(ai.resourcepack.common.text.MiniText.legacy(messages.raw("update-link"))));
         link.setClickEvent(new net.md_5.bungee.api.chat.ClickEvent(
                 net.md_5.bungee.api.chat.ClickEvent.Action.OPEN_URL, update.url()));
         link.setHoverEvent(new net.md_5.bungee.api.chat.HoverEvent(

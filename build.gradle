@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'ai.resourcepack.addons'
-version = '0.1.26'
+version = '0.1.27'
 
 java {
     toolchain {
@@ -108,7 +108,16 @@ dependencies {
 
     // The small library every ResourcePack AI plugin shades in (the update
     // check, for one), relocated below so it never meets the engine's copy.
-    implementation 'ai.resourcepack:common:0.10.0'
+    implementation 'ai.resourcepack:common:0.11.0'
+
+    // MiniMessage, which messages.yml takes beside & codes. Spigot has none and
+    // Paper's must not meet this copy, so it is relocated below. Gson is the
+    // server's.
+    implementation('net.kyori:adventure-text-minimessage:4.26.1')
+    implementation('net.kyori:adventure-text-serializer-gson:4.26.1') {
+        exclude group: 'com.google.code.gson'
+    }
+    implementation('net.kyori:adventure-text-serializer-legacy:4.26.1')
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
     testRuntimeOnly 'org.yaml:snakeyaml:2.2'
@@ -129,6 +138,11 @@ shadowJar {
     archiveBaseName.set('RPE-skateboards')
     archiveClassifier.set('')
     relocate 'ai.resourcepack.common', 'ai.resourcepack.addons.skateboards.libs.common'
+    relocate 'net.kyori', 'ai.resourcepack.addons.skateboards.libs.kyori'
+    dependencies {
+        exclude(dependency('org.jetbrains:annotations'))
+        exclude(dependency('org.jspecify:jspecify'))
+    }
 }
 
 // Only the shadow jar: the plain one is the same classes without the name

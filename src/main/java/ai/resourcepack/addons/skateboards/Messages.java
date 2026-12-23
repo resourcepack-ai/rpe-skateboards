@@ -1,12 +1,11 @@
 package ai.resourcepack.addons.skateboards;
 
 import ai.resourcepack.common.text.MessagesFile;
-import org.bukkit.ChatColor;
+import ai.resourcepack.common.text.MiniText;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Map;
-import java.util.function.UnaryOperator;
 
 /**
  * Everything the skateboard says, out of {@code messages.yml}: the {@code players}
@@ -22,8 +21,7 @@ final class Messages {
 
     /** Reads the server's messages.yml. Before config.yml, which older versions kept the words in. */
     Messages(Plugin plugin) {
-        ai.resourcepack.common.text.Messages.format(
-                text -> ChatColor.translateAlternateColorCodes('&', text), UnaryOperator.identity());
+        MiniText.messages();
         MessagesFile.load(plugin.getDataFolder().toPath(), MOVED, plugin.getLogger()::warning);
     }
 
@@ -49,8 +47,6 @@ final class Messages {
 
     /** Sends a message, unless there is nothing in it. */
     static void tell(CommandSender to, String message) {
-        if (!message.isEmpty()) {
-            to.sendMessage(message);
-        }
+        MiniText.send(to, message);
     }
 }
